@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ORGANIZER
+  STUDENT
+}
+
+model User {
+  id           String          @id @default(uuid())
+  name         String
+  email        String          @unique
+  passwordHash String
+  role         Role            @default(STUDENT)
+  createdAt    DateTime        @default(now())
+  sessions     CourseSession[]
+  attendances  Attendance[]
+}
+
+model CourseSession {
+  id          String       @id @default(uuid())
+  title       String
+  startsAt    DateTime
+  endsAt      DateTime
+  qrSecret    String
+  createdAt   DateTime     @default(now())
+  organizerId String
+  organizer   User         @relation(fields: [organizerId], references: [id])
+  attendances Attendance[]
+}
+
+model Attendance {
+  id        String        @id @default(uuid())
+  signedAt  DateTime      @default(now())
+  studentId String
+  sessionId String
+  student   User          @relation(fields: [studentId], references: [id])
+  session   CourseSession @relation(fields: [sessionId], references: [id])
+
+  @@unique([studentId, sessionId])
+}
