@@ -3,18 +3,39 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:-netypareo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-netypareo_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-netypareo}
     ports:
       - "5432:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-netypareo}:${POSTGRES_PASSWORD:-netypareo_dev}@db:5432/${POSTGRES_DB:-netypareo}?schema=public
+      JWT_SECRET: ${JWT_SECRET:-secret_de_dev_a_changer}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:8080}
+      ORGANIZER_INVITE_CODE: ${ORGANIZER_INVITE_CODE:-formateur2026}
+      PORT: 3000
+
+  client:
+    build: ./client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "8080:80"
 
 volumes:
   db_data:

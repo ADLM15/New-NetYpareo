@@ -56,6 +56,7 @@ export default function QRDisplay({ sessionId }) {
       <p className="text-sm text-gray-600">
         Nouveau QR code dans <strong>{secondsLeft} s</strong>
       </p>
+      <p className="break-all text-xs text-gray-400">{qr.url}</p>
     </div>
   );
 }
