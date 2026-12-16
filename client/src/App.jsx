@@ -6,6 +6,8 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import MyAttendances from './pages/MyAttendances.jsx';
+import SessionDetail from './pages/SessionDetail.jsx';
+import Sign from './pages/Sign.jsx';
 
 function Home() {
   const { user, loading } = useAuth();
@@ -20,6 +22,22 @@ export default function App() {
       <Navbar />
       <main className="mx-auto max-w-4xl px-4 py-6">
         <Routes>
+          <Route
+  path="/sessions/:id"
+  element={
+    <ProtectedRoute role="ORGANIZER">
+      <SessionDetail />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/sign"
+  element={
+    <ProtectedRoute role="STUDENT">
+      <Sign />
+    </ProtectedRoute>
+  }
+/>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
