@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
     "dev": "tsx watch src/server.js",
     "start": "tsx src/server.js"
   },
@@ -28,6 +28,8 @@
   },
   "devDependencies": {
     "prisma": "^7.10.1",
-    "tsx": "^4.23.16"
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "vitest": "^3.2.7"
   }
 }
