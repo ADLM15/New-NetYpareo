@@ -8,6 +8,7 @@ export default function QRDisplay({ sessionId }) {
   const [qr, setQr] = useState(null);
   const [error, setError] = useState('');
   const [secondsLeft, setSecondsLeft] = useState(0);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -41,6 +42,16 @@ export default function QRDisplay({ sessionId }) {
     return () => clearInterval(tick);
   }, []);
 
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(qr.url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt('Copiez ce lien :', qr.url);
+    }
+  };
+
   if (error) {
     return <p className="rounded bg-amber-50 p-3 text-sm text-amber-800">{error}</p>;
   }
@@ -56,7 +67,12 @@ export default function QRDisplay({ sessionId }) {
       <p className="text-sm text-gray-600">
         Nouveau QR code dans <strong>{secondsLeft} s</strong>
       </p>
-      <p className="break-all text-xs text-gray-400">{qr.url}</p>
+      <button
+        onClick={copyLink}
+        className="rounded-lg border border-indigo-600 px-3 py-1.5 text-sm font-medium text-indigo-600 hover:bg-indigo-50"
+      >
+        {copied ? 'Lien copié ✓' : 'Copier le lien (test sans téléphone)'}
+      </button>
     </div>
   );
 }
