@@ -35,7 +35,7 @@ Les tables de la base sont créées automatiquement au démarrage de l'API. Pour
 1. Cliquez sur **S'inscrire**, choisissez **Formateur** et saisissez le code d'invitation `formateur2026` (valeur par défaut).
 2. Créez une session de cours : sa page affiche le QR code et la liste des présents.
 3. Dans une **fenêtre de navigation privée** (un autre cookie), créez un compte **Étudiant**.
-4. Scannez le QR code avec un téléphone, ou copiez le lien du QR dans la fenêtre de l'étudiant, puis cliquez sur **Je suis présent**.
+4. Scannez le QR code avec un téléphone, ou cliquez sur **Copier le lien** sous le QR et collez-le dans la fenêtre de l'étudiant, puis cliquez sur **Je suis présent**. Le lien expire au bout de 45 secondes : en cas d'erreur, recopiez-le.
 5. La présence apparaît chez le formateur en quelques secondes.
 
 Pour scanner avec un vrai téléphone, le QR doit pointer vers une adresse que le téléphone atteint : définissez `CLIENT_URL=http://<IP-de-votre-PC>:8080` (voir `.env.example`) avant de lancer Docker. Le PC et le téléphone doivent être sur le même Wi-Fi.
