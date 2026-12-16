@@ -119,3 +119,20 @@ export function listMyAttendances(studentId) {
     },
   });
 }
+
+const csvCell = (value) => {
+  let s = String(value ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return `"${s.replace(/"/g, '""')}"`;
+};
+
+export async function exportAttendanceCsv(id, organizerId) {
+  const session = await getSessionDetail(id, organizerId);
+  const rows = [['Nom', 'Email', 'Heure de signature']];
+  for (const a of session.attendances) {
+    rows.push([a.student.name, a.student.email, a.signedAt.toISOString()]);
+  }
+  const csv =
+    '\uFEFF' + rows.map((r) => r.map(csvCell).join(';')).join('\r\n');
+  return { csv };
+}
