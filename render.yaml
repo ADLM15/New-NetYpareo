@@ -1,0 +1,43 @@
+databases:
+  - name: netypareo-db
+    plan: free
+    databaseName: netypareo
+    user: netypareo
+
+services:
+  - type: web
+    name: netypareo-rayane-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: netypareo-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        value: https://netypareo-rayane.onrender.com
+      - key: ORGANIZER_INVITE_CODE
+        sync: false
+
+  - type: web
+    name: netypareo-rayane
+    runtime: static
+    buildCommand: cd client && npm install --no-audit --no-fund && npm run build
+    staticPublishPath: ./client/dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://netypareo-rayane-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
