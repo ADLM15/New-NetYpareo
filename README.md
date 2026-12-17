@@ -1,6 +1,11 @@
 # NetYpareo
 
 Application web d'**émargement électronique** : le formateur affiche un QR code qui se renouvelle, les étudiants le scannent et signent leur présence depuis leur téléphone. Fini la feuille de présence papier.
+## Démo en ligne
+
+**https://netypareo-rayane.onrender.com**
+
+Hébergé sur Render (offre gratuite) : si le site n'a pas été ouvert depuis un moment, l'API met environ une minute à se réveiller. L'inscription formateur demande un code d'invitation, fourni sur demande.
 
 ## Fonctionnalités
 
